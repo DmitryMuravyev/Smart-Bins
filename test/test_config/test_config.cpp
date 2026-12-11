@@ -198,7 +198,7 @@ static void test_pins() {
   std::string err;
   // Defaults: the board's pin map, written out without the BOOT button.
   TEST_ASSERT_TRUE_MESSAGE(parse("{}", cfg, err), err.c_str());
-  TEST_ASSERT_EQUAL(14, cfg.pins["grid_data_a"]);
+  TEST_ASSERT_EQUAL(13, cfg.pins["grid_data_a"]);
   TEST_ASSERT_EQUAL(35, cfg.pins["mic_analog"]);
   TEST_ASSERT_EQUAL(-1, cfg.pins["no_such_function"]);
   const std::string json = serialize(cfg);
