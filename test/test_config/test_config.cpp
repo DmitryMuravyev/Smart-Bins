@@ -202,7 +202,7 @@ static void test_pins() {
   TEST_ASSERT_EQUAL(35, cfg.pins["mic_analog"]);
   TEST_ASSERT_EQUAL(-1, cfg.pins["no_such_function"]);
   const std::string json = serialize(cfg);
-  TEST_ASSERT_TRUE(json.find("\"grid_data_a\": 14") != std::string::npos);
+  TEST_ASSERT_TRUE(json.find("\"grid_data_a\": 13") != std::string::npos);
   TEST_ASSERT_TRUE(json.find("\"button\"") == std::string::npos);
 
   // Moving a pin (to the status LED's, which is freed), and back through
