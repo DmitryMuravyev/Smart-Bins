@@ -217,7 +217,7 @@ static void test_pins() {
   TEST_ASSERT_EQUAL(2, again.pins["light_w4"]);
 
   // The board's rules, with the function named in the message.
-  TEST_ASSERT_FALSE(parse("{\"pins\":{\"light_w4\":14}}", cfg, err));
+  TEST_ASSERT_FALSE(parse("{\"pins\":{\"light_w4\":13}}", cfg, err));
   TEST_ASSERT_TRUE_MESSAGE(err.find("light_w4") != std::string::npos && err.find("grid_data_a") != std::string::npos,
                            err.c_str());
   TEST_ASSERT_FALSE(parse("{\"pins\":{\"light_w4\":7}}", cfg, err));
@@ -236,8 +236,8 @@ static void test_pins() {
                            err.c_str());
   TEST_ASSERT_FALSE(parse("{\"microphone\":\"usb\"}", cfg, err));
   // Unknown names, the fixed button and a missing pin for something in use.
-  TEST_ASSERT_FALSE(parse("{\"pins\":{\"grid_data_c\":14}}", cfg, err));
-  TEST_ASSERT_FALSE(parse("{\"pins\":{\"button\":14}}", cfg, err));
+  TEST_ASSERT_FALSE(parse("{\"pins\":{\"grid_data_c\":13}}", cfg, err));
+  TEST_ASSERT_FALSE(parse("{\"pins\":{\"button\":13}}", cfg, err));
   TEST_ASSERT_TRUE_MESSAGE(parse("{\"pins\":{\"button\":0}}", cfg, err), err.c_str());
   TEST_ASSERT_FALSE(parse("{\"pins\":{\"grid_data_a\":-1}}", cfg, err));
   TEST_ASSERT_FALSE(parse("{\"grid\":{\"segments\":2},\"pins\":{\"grid_data_b\":-1}}", cfg, err));
