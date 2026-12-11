@@ -45,11 +45,11 @@ All grounds (grid supply, work-light supply, ESP32) are joined at one point near
 
 | Priority | Function | GPIO | Direction | Circuit |
 |---|---|---|---|---|
-| 1 | Grid data A | 14 | out | 74HCT245 → 330 Ω → grid segment A |
-| 1 | Grid data B | 15 | out | 74HCT245 → 330 Ω → grid segment B |
+| 1 | Grid data A | 13 | out | 74HCT245 → 330 Ω → grid segment A |
+| 1 | Grid data B | 14 | out | 74HCT245 → 330 Ω → grid segment B |
 | 1 | Grid power enable | 32 | out | Q1 high-side switch (section 5) |
 | 2 | Work channel W1 | 27 | out | N-MOSFET **and** 74HCT245 |
-| 2 | Work channel W2 | 13 | out | N-MOSFET and 74HCT245 |
+| 2 | Work channel W2 | 15 | out | N-MOSFET and 74HCT245 |
 | 2 | Work channel W3 | 4 | out | N-MOSFET and 74HCT245 |
 | 2 | Work strip power enable | 33 | out | Q2 high-side switch, for addressable work strips |
 | 2 | Supply on/off (PS-ON) | 2 | out | EPP-300-12 and similar; optional (section 7) |
@@ -114,14 +114,14 @@ The ESP32 outputs 3.3 V; the strips need at least about 3.5 V on data. A 74**HCT
    +5V --------|  1 DIR      |   DIR high: A -> B
    GND --------| 19 /OE      |   always enabled
                |             |
- GPIO14 -------|  2 A1  B1 18|--[R19 330R]--> grid segment A DIN
- GPIO15 -------|  3 A2  B2 17|--[R20 330R]--> grid segment B DIN
- GPIO27 (W1) --|  4 A3  B3 16|--[R21 330R]--> W1 addressable connector
- GPIO13 (W2) --|  5 A4  B4 15|--[R22 330R]--> W2 addressable connector
- GPIO4  (W3) --|  6 A5  B5 14|--[R23 330R]--> W3 addressable connector
- GPIO21 (W4) --|  7 A6  B6 13|--[R24 330R]--> W4 addressable connector
- GPIO22 (W5) --|  8 A7  B7 12|--[R25 330R]--> W5 addressable connector
-   GND --------|  9 A8  B8 11|--- n.c.
+   GND --------|  9 A7  B7 11|--- n.c.
+ GPIO13 -------|  8 A6  B6 12|--[R19 330R]--> grid segment A DIN
+ GPIO14 -------|  7 A5  B5 13|--[R20 330R]--> grid segment B DIN
+ GPIO27 (W1) --|  6 A4  B4 14|--[R21 330R]--> W1 addressable connector
+ GPIO15 (W2) --|  5 A3  B3 15|--[R22 330R]--> W2 addressable connector
+ GPIO4  (W3) --|  4 A2  B2 16|--[R23 330R]--> W3 addressable connector
+ GPIO21 (W4) --|  3 A1  B1 17|--[R24 330R]--> W4 addressable connector
+ GPIO22 (W5) --|  2 A0  B0 18|--[R25 330R]--> W5 addressable connector
                +-------------+
    C10 100 nF ceramic from pin 20 to pin 10, as close to the chip as possible
 ```

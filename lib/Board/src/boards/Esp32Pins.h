@@ -11,13 +11,13 @@
 // Priority 1: addressable bin grid. Priority 2: workspace lights.
 // Priority 3: auxiliary lights and microphone. Then optional extras.
 constexpr PinAssignment kDefaultPins[] = {
-    // Grid data on GPIO14/15, keeping GPIO16/17 free for PSRAM (modules
+    // Grid data on GPIO13/14, keeping GPIO16/17 free for PSRAM (modules
     // such as the ESP32-WROOM-32E-N16R2 wire their PSRAM there).
-    {"grid_data_a", 14, PinUse::Output, true},
-    {"grid_data_b", 15, PinUse::Output, true},
+    {"grid_data_a", 13, PinUse::Output, true},
+    {"grid_data_b", 14, PinUse::Output, true},
     {"grid_power", 32, PinUse::Output, true},
     {"light_w1", 27, PinUse::Output, true},  // W1-W5: white PWM or addressable; W1-W3 also analog RGB
-    {"light_w2", 13, PinUse::Output, true},
+    {"light_w2", 15, PinUse::Output, true},
     {"light_w3", 4, PinUse::Output, true},
     {"light_power", 33, PinUse::Output, true},  // power switch for addressable work strips
     {"light_w4", 21, PinUse::Output, true},
